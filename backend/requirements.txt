@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+httpx
+python-dotenv
+neo4j
+networkx
+numpy
+ortools
+xgboost
