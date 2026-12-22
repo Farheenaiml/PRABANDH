@@ -2,6 +2,7 @@ import React,{useEffect,useState} from "react";
 import {createRoot} from "react-dom/client";
 import Stadium,{color,status} from "./Stadium.jsx";
 import {api,useLive,LiveMap,Graph,Chat,Pick,useRoute} from "./ui.jsx";
+import {apiUrl} from "./api.js";
 import "./style.css";
 import {Incidents,Control,Stay,Bookings,Analytics} from "./Features.jsx";
 import {Data,Advice,Predictions,Impact,Services,GateAlert} from "./Insights.jsx";
@@ -36,7 +37,7 @@ function Plan({s,u}){
 }
 function Agents({s,u}){
   const [r,set]=useState([]);
-  useEffect(()=>{fetch("/api/requests",{headers:{Authorization:"Bearer "+u.token}}).then(x=>x.ok?x.json():[]).then(set)},[s]);
+  useEffect(()=>{fetch(apiUrl("/requests"),{headers:{Authorization:"Bearer "+u.token}}).then(x=>x.ok?x.json():[]).then(set)},[s]);
   return <div className="grid"><Card title="Stuck attendees">{r.length?r.map(x=><p key={x.id}><b>{x.name}</b> at {x.from} sent to {x.gate}<br/><span className="muted">{x.incentive} offered, {x.likelihood}% likely to accept · <b style={{color:x.status==="Accepted"?"#2fd08a":"#ffb547"}}>{x.status}</b></span></p>):<p className="muted">Nobody has asked for help yet. Attendees tap the stuck button on Get me out. To fill this page, press Run demo scenario on the Dashboard.</p>}</Card><Card title="Agent activity">{s.feed.map((f,i)=><p key={i}><b>{f.agent}</b>: {f.msg}</p>)}</Card></div>;
 }
 function Inspector({s}){

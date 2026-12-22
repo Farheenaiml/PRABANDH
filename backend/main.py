@@ -1,5 +1,6 @@
 import time, sqlite3, secrets, networkx as nx, re, os, json, hmac, hashlib, random, asyncio, httpx
 from fastapi import FastAPI, WebSocket, HTTPException, Header
+from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
 load_dotenv()
 E=os.getenv; SECRET=E("SECRET","change-me").encode(); KEY=E("AGENT_KEY","prabandh-agent")
@@ -65,6 +66,8 @@ async def agent(name,d):
         except Exception: log("n8n","Unreachable, agent ran in backend")
     return await run(name,d)
 app=FastAPI()
+origins=[origin.strip() for origin in E("FRONTEND_ORIGINS","http://localhost:5173").split(",") if origin.strip()]
+app.add_middleware(CORSMiddleware,allow_origins=origins,allow_credentials=True,allow_methods=["*"],allow_headers=["*"])
 sign=lambda r:r+"."+hmac.new(SECRET,r.encode(),hashlib.sha256).hexdigest()
 def need(a,*roles):
     t=(a or "").removeprefix("Bearer "); r=t.split(".")[0]

@@ -3,14 +3,15 @@ import {createRoot} from "react-dom/client";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import Stadium,{color} from "./Stadium.jsx";
+import {apiUrl,websocketUrl} from "./api.js";
 const V=[19.042,73.0266];
 async function api(path,body,token){
-  const r=await fetch("/api"+path,body?{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify(body)}:{});
+  const r=await fetch(apiUrl(path),body?{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify(body)}:{});
   const d=await r.json().catch(()=>({})); if(!r.ok)throw Error(d.detail||"Server not reachable"); return d;
 }
 function useLive(){
   const [s,set]=useState(null);
-  useEffect(()=>{let ws,t,off;const go=()=>{ws=new WebSocket(location.origin.replace("http","ws")+"/api/ws");ws.onmessage=e=>set(JSON.parse(e.data));ws.onclose=()=>{if(!off)t=setTimeout(go,2000)}};go();return()=>{off=true;clearTimeout(t);ws.close()}},[]);
+  useEffect(()=>{let ws,t,off;const go=()=>{ws=new WebSocket(websocketUrl("/ws"));ws.onmessage=e=>set(JSON.parse(e.data));ws.onclose=()=>{if(!off)t=setTimeout(go,2000)}};go();return()=>{off=true;clearTimeout(t);ws.close()}},[]);
   return s;
 }
 const gp=id=>{const a=(id.slice(1)-1)*Math.PI/4;return [V[0]+.00102*Math.cos(a),V[1]+.00014+.00108*Math.sin(a)]};

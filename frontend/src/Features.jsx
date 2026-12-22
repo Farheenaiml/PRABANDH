@@ -1,7 +1,8 @@
 import {useEffect,useState} from "react";
 import {api,Pick} from "./ui.jsx";
+import {apiUrl} from "./api.js";
 import {color} from "./Stadium.jsx";
-function useMine(s,u){const [d,set]=useState({incidents:[],bookings:[],history:[]});useEffect(()=>{fetch("/api/mine",{headers:{Authorization:"Bearer "+u.token}}).then(r=>r.ok&&r.json()).then(x=>x&&set(x))},[s]);return d}
+function useMine(s,u){const [d,set]=useState({incidents:[],bookings:[],history:[]});useEffect(()=>{fetch(apiUrl("/mine"),{headers:{Authorization:"Bearer "+u.token}}).then(r=>r.ok&&r.json()).then(x=>x&&set(x))},[s]);return d}
 function useAct(u){const [msg,set]=useState("");return [msg,(path,body={},done="Done.")=>api(path,body,u.token).then(()=>set(done)).catch(e=>set(e.message))]}
 export function Incidents({s,u,gate,setGate}){
   const d=useMine(s,u),[msg,act]=useAct(u),[kind,setKind]=useState("Crowd crush"),[note,setNote]=useState(""),org=u.role==="organizer";

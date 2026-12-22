@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: prabandh-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /docs
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: FRONTEND_ORIGINS
+        sync: false
+      - key: SECRET
+        generateValue: true
+      - key: AGENT_KEY
+        generateValue: true
+      - key: ADMIN_CODE
+        generateValue: true
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
