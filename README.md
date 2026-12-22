@@ -36,7 +36,7 @@ Open the address Vite prints.
 
 ### Backend on Render
 1. Push this repository to GitHub and create a Render Blueprint from it. Render reads the root `render.yaml` and creates a free Python web service.
-2. Enter `GROQ_API_KEY` when prompted. Render generates `SECRET`, `AGENT_KEY`, and `ADMIN_CODE`; copy the generated `ADMIN_CODE` if you need to create an organizer account.
+2. Enter `GROQ_API_KEY` and a temporary `FRONTEND_ORIGINS` such as `http://localhost:5173` when prompted. Render generates `SECRET`, `AGENT_KEY`, and `ADMIN_CODE`; copy the generated `ADMIN_CODE` if you need to create an organizer account.
 3. After the service deploys, copy its `https://...onrender.com` URL.
 
 ### Frontend on Vercel
